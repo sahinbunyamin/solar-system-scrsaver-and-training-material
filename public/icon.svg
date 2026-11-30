@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#141826" />
+      <stop offset="100%" stop-color="#04050a" />
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4" />
+      <stop offset="35%" stop-color="#f59e0b" />
+      <stop offset="72%" stop-color="#ea580c" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sunCore" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="170" fill="url(#sunGlow)" />
+  <ellipse cx="256" cy="256" rx="188" ry="62" transform="rotate(-24 256 256)" fill="none" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="6" />
+  <circle cx="256" cy="256" r="82" fill="url(#sunCore)" />
+  <circle cx="404" cy="190" r="20" fill="#60a5fa" />
+  <circle cx="400" cy="186" r="6" fill="#dbeafe" opacity="0.85" />
+</svg>

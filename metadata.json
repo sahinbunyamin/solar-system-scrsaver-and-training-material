@@ -1,0 +1,6 @@
+{
+  "name": "Helios — Güneş Sistemi Ekran Koruyucu",
+  "description": "Siyah uzay arka planında, gerçekçi güneş ışığı efektleri ve yavaşça süzülen gezegenlerle sinematik 3B ekran koruyucu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
