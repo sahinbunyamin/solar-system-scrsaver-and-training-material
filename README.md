@@ -93,3 +93,4 @@ npm install
 npm run dev      # Yerel geliştirme sunucusu
 npm run build    # Çevrimdışı PWA destekli üretim paketi (dist/)
 ```
+![Helios Güneş Sistemi Önizleme](./docs/gunes-sistemi-ekran-koruyucu-1796055012416.webm)
