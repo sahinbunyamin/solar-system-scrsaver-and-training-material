@@ -1,149 +1,136 @@
-# Helios — 3D Solar System Screensaver & Interactive Learning App
+# Helios — Güneş Sistemi Ekran Koruyucu ve Eğitim Uygulaması
 
-![Helios Solar System Preview](./docs/preview.jpg)
+**Dil / Language:** Türkçe | [English](./ReadMeEng.md)
 
-**Helios** is a real-time 3D Solar System experience set against deep black space with physically inspired lighting, procedural textures, and orbital mechanics. It works seamlessly both as a **cinematic screensaver** and as a **zero-setup interactive astronomy learning tool** for students and teachers — with full **offline PWA** support and built-in **`.webm` video recording**.
+![Helios Güneş Sistemi Önizleme](./docs/preview.jpg)
 
-> **Tip for Embedding a Demo Video on GitHub:**  
-> GitHub Markdown does not play relative repository `.webm` files via `<video>` tags. To display a recorded 10-second `.webm` clip inline, open `README.md` on GitHub, click **Edit (pencil icon)**, and **drag and drop** your `.webm` file directly into the editor. GitHub will upload it as a user-attachment and render a native inline video player.
+> **10 Saniyelik Video Önizleme Eklemek İçin (GitHub):**  
+> GitHub, depodaki yerel `.webm` dosyalarını `<video>` etiketiyle doğrudan oynatmaz. Uygulamadan kaydettiğiniz 10 saniyelik `.webm` videoyu README içinde doğrudan oynatılabilir hâle getirmek için GitHub'da bu dosyayı **Düzenle (kalem simgesi)** ile açıp `.webm` dosyasını doğrudan metin alanına **sürükleyip bırakmanız** yeterlidir. GitHub videoyu otomatik yükleyip oynatıcı olarak gömecektir.
 
----
-
-## Repository Structure
-
-```text
-solar-system-scrsaver-and-training-material/
-├── docs/
-│   └── preview.jpg         # Application preview image
-├── public/                 # PWA icons & manifest assets (192px, 512px, maskable, SVG)
-├── src/                    # React 19 + TypeScript + Three.js 3D scene & UI components
-├── index.html              # App entry point
-├── package.json            # Scripts & dependencies (React 19, Three.js, Vite, TailwindCSS 4)
-├── tsconfig.json           # TypeScript configuration
-├── vite.config.ts          # Vite + vite-plugin-pwa offline caching configuration
-├── .env.example            # Environment variable template (optional)
-├── LICENSE                 # MIT License
-├── .gitignore              # Excludes node_modules/, dist/, .env*, and *.webm recordings
-├── .gitattributes          # Preserves binary assets and LF/CRLF line endings
-└── README.md               # Documentation (English)
-```
+**Helios**, siyah uzay arka planında Güneş Sistemi'ni gerçekçi ışık efektleriyle canlandıran, hem **sinematik ekran koruyucu** hem de **öğrenciler için etkileşimli astronomi eğitim aracı** olarak kullanılabilen tek bir 3B uygulamadır.
 
 ---
 
-## 1. Screensaver Mode
+## 1. Ekran Koruyucu (Screensaver) Kullanımı
 
-The application launches directly into screensaver mode by default.
+Uygulama açıldığında doğrudan ekran koruyucu modunda başlar.
 
-* **Auto-Hiding Interface:** After 5 seconds of mouse inactivity, all controls and the cursor fade away cleanly so only space remains on screen.
-* **Fullscreen Mode:** Click **Fullscreen** in the bottom dock or press `F`.
-* **Recommended Screensaver Settings:**
-  * **Speed:** `0.5×` or `1×` for a slow, weightless cosmic glide
-  * **Sun Brightness:** `35% – 50%` for a lively molten-orange solar surface that never washes out nearby inner planets
-  * **Camera Angle:** **Wide System**, **Sun Out of Frame**, or **Ecliptic Glide**
-  * Press `H` at any time to immediately collapse or expand the bottom control dock.
-* **Exporting a Screensaver Video (`.webm`):**
-  1. Choose your preferred camera angle, speed, and Sun brightness.
-  2. Click **Record Video** in the bottom dock (press `H` to collapse the dock while recording clean full-frame footage).
-  3. Click **Stop** when ready — the `.webm` video file downloads automatically.
-  4. Loop the downloaded video in any desktop video screensaver tool (e.g., Lively Wallpaper, Aerial, or Video Screensaver).
-
----
-
-## 2. Interactive Education Mode (Students & Teachers)
-
-Students do **not** need to install any extra software — any modern web browser (Chrome, Edge, Safari, Firefox) works right out of the box.
-
-### Getting Started
-1. Click **Education Mode** in the bottom dock or press `E`.
-2. **Hover Tooltips:** Move your cursor over the Sun, any planet, major moons, or the Asteroid Belt for an instant quick-fact tooltip.
-3. **Detailed Fact Cards:** Click any celestial object to open an astronomy fact card showing diameter, distance, orbital period, temperature/moons, and a *"Did you know?"* highlight.
-4. **Close-Up Planet Tracking:** Click **Inspect Up Close** inside the card — or select any planet from the bottom dock — to smoothly track that planet in orbit. Drag with the mouse to inspect it from every angle and scroll to zoom.
-5. **Quick Camera Recovery:** If manual dragging moves the view into an awkward angle, click **Default View** (or press `R`) to glide straight back to the wide-system framing.
-
-### Interactive Celestial Objects (15 Total)
-* **Star:** Sun
-* **Planets:** Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
-* **Moons & Belt:** Moon (Earth), Io · Europa · Ganymede (Jupiter), Titan (Saturn), Asteroid Belt
+- **Otomatik Gizlenen Arayüz:** Fare 5 saniye hareket etmediğinde tüm düğmeler ve imleç kendiliğinden gizlenir; ekran tamamen uzay görüntüsüne bırakılır.
+- **Tam Ekran:** Alt paneldeki **Tam Ekran** düğmesine tıklayın veya klavyeden `F` tuşuna basın.
+- **Önerilen Ekran Koruyucu Ayarları:**
+  - Hız: Sakin ve akıcı bir süzülüş için `0.5×` veya `1×`
+  - Güneş Parlaklığı: Gözü almayan hareketli turuncu yüzey için `%35 – %50`
+  - Kamera Açısı: `Geniş Sistem`, `Güneşsiz Açı` veya `Ekliptik`
+  - Kontrolleri anında gizlemek için `H` tuşuna basabilirsiniz.
+- **Ekran Koruyucu Videosu Kaydetme (`.webm`):**
+  1. İstediğiniz kamera açısını, hızı ve Güneş parlaklığını seçin.
+  2. Alt paneldeki **Video Kaydet** düğmesine tıklayın (isterseniz `H` tuşuyla paneli küçültebilirsiniz; kayıt arka planda temiz görüntü alır).
+  3. Yeterli süre dolduğunda **Bitir** düğmesine tıklayın; video bilgisayarınıza `.webm` dosyası olarak otomatik indirilir.
+  4. İndirdiğiniz videoyu dilediğiniz ekran koruyucu oynatıcısında (ör. Lively Wallpaper, Aerial/Video Screensaver araçları) döngüye alabilirsiniz.
 
 ---
 
-## 3. Control Dock & Keyboard Shortcuts
+## 2. Öğrenci ve Öğretmenler İçin Eğitim Modu
 
-| Control | Function |
+Öğrencilerin kullanması için ek bir program kurmasına gerek yoktur; modern herhangi bir tarayıcı (Chrome, Edge, Safari, Firefox) yeterlidir.
+
+### Eğitim Modunu Başlatma
+1. Alt kontrol panelinden **Eğitim Modu** düğmesine tıklayın (veya `E` tuşuna basın).
+2. **İpucu (Üzerine Gelme):** Farenizi Güneş'in, gezegenlerin, uyduların veya Asteroit Kuşağı'nın üzerine getirdiğinizde hızlı bilgi ipucu görünür.
+3. **Detaylı Bilgi Kartı (Tıklama):** Herhangi bir gök cismine tıkladığınızda sağ üstte çap, Güneş'e uzaklık, yörünge süresi, sıcaklık/uydu bilgisi ve *"Biliyor muydunuz?"* notunu içeren bilgi kartı açılır.
+4. **Yakından İnceleme:** Kart içindeki **Yakından İncele** düğmesiyle veya alt paneldeki gezegen adlarına tıklayarak kamerayı doğrudan o gezegene kilitleyebilirsiniz. Fareyle sürükleyerek gezegenin her açısına bakabilir, kaydırma tekerleğiyle yakınlaşıp uzaklaşabilirsiniz.
+5. **Kamera Kaybolursa:** Görüş açısı elle düzeltilemeyecek bir konuma gelirse alt paneldeki **Varsayılan Açı** düğmesine (veya `R` tuşuna) tıklayarak anında başlangıç görünümüne dönebilirsiniz.
+
+### Etkileşimli Gök Cisimleri
+- **Yıldız:** Güneş
+- **Gezegenler:** Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün
+- **Uydular ve Kuşak:** Ay (Dünya), İo · Europa · Ganymede (Jüpiter), Titan (Satürn), Asteroit Kuşağı
+
+### Ek Yazılımsız Kurulum ve Çevrimdışı (İnternetsiz) Kullanım
+Helios, kurulum destekli bir **PWA (Progressive Web App)** uygulamasıdır. İlk açılıştan sonra tüm 3B dokular ve eğitim içerikleri cihazda önbelleğe alınır.
+
+- **Bilgisayar (Windows / macOS / Chromebook) ve Android:** Alt panelde görünen **Uygulamayı Kur** düğmesine (veya tarayıcı adres çubuğundaki kurulum simgesine) tıklayın. Uygulama masaüstüne bağımsız bir program gibi eklenir ve internet olmadan da açılır.
+- **iPad / iPhone (Safari):** Alt paneldeki **Uygulamayı Kur** düğmesine dokunup ekrandaki adımları izleyin (*Paylaş → Ana Ekrana Ekle*).
+
+---
+
+## 3. Kontrol Paneli Özeti
+
+| Kontrol | Görevi |
 | :--- | :--- |
-| **Education Mode** | Toggles interactive hover tooltips and clickable astronomy fact cards |
-| **Play / Pause** | Pauses or resumes orbital motion |
-| **Speed (`0.5×` – `8×`)** | Adjusts planetary orbital glide speed |
-| **Sun (`10%` – `150%`)** | Controls Sun brightness and coronal glow |
-| **Orbits** | Toggles subtle elliptical orbital guide lines |
-| **Default View** | Resets camera smoothly back to the factory default framing |
-| **Record Video** | Records the 3D WebGL canvas directly to a downloadable `.webm` video |
-| **Install App** | Installs Helios as a standalone offline PWA (auto-hides once installed) |
-| **Fullscreen** | Enters or exits fullscreen mode |
-| **Wide / Sun-Out / Ecliptic** | Selects wide-angle cosmic camera presets |
-| **Mercury – Neptune** | Locks onto and tracks any of the 8 planets up close |
-
-| Key | Action |
-| :--- | :--- |
-| `Space` | Play / Pause |
-| `E` | Toggle Education Mode |
-| `H` | Collapse / Expand bottom control dock |
-| `F` | Toggle Fullscreen |
-| `R` or `0` | Reset to default camera angle |
-| `1` – `8` | Close-up focus on Mercury (`1`) through Neptune (`8`) |
-| `Esc` | Close the open astronomy fact card |
+| **Eğitim Modu** | Gezegen ipuçlarını ve tıklanabilir bilgi kartlarını açar / kapatır |
+| **Oynat / Duraklat** | Yörünge hareketini durdurur veya devam ettirir |
+| **Hız (`0.5×` – `8×`)** | Gezegenlerin yörüngedeki hareket hızını ayarlar |
+| **Güneş (`%10` – `%150`)** | Güneş parlaklığını ve parıltı şiddetini ayarlar |
+| **Yörüngeler** | Gezegen yörünge çizgilerini gösterir / gizler |
+| **Varsayılan Açı** | Kamerayı her durumdan başlangıç fabrika açısına döndürür |
+| **Video Kaydet** | Sahneyi doğrudan `.webm` video dosyası olarak kaydeder |
+| **Uygulamayı Kur** | Çevrimdışı bağımsız uygulama kurulumunu başlatır |
+| **Tam Ekran** | Tam ekran görünümünü açar / kapatır |
+| **Geniş Sistem / Güneşsiz Açı / Ekliptik** | Genel uzay kamera açılarını seçer |
+| **Merkür – Neptün** | Seçilen gezegeni yörüngesinde takip ederek yakından gösterir |
 
 ---
 
-## 4. Local Development & Production Build
+## 4. Klavye Kısayolları
 
-Requires **Node.js 18+** (or Bun).
+| Tuş | İşlev |
+| :--- | :--- |
+| `Boşluk (Space)` | Oynat / Duraklat |
+| `E` | Eğitim Modunu aç / kapat |
+| `H` | Alt kontrol panelini gizle / göster |
+| `F` | Tam ekranı aç / kapat |
+| `R` veya `0` | Varsayılan fabrika kamera açısına dön |
+| `1` – `8` | Sırasıyla Merkür (1) → Neptün (8) yakın inceleme |
+| `Esc` | Açık bilgi kartını kapat |
 
-```bash
-# 1. Install dependencies
+---
+
+## 5. Sıfırdan Lokale Kurulum ve Çalıştırma (Adım Adım)
+
+Hiç deneyimi olmayan kullanıcılar dahi aşağıdaki adımları izleyerek **Helios**'u bilgisayarına kurup ekran koruyucu veya eğitim aracı olarak çalıştırabilir. *(Tüm görseller ve eğitim verileri yerel üretilir; `.env.example` içindeki API anahtarını doldurmanız **gerekmez**.)*
+
+### Adım 1: Gereksinimler
+* Bilgisayarınızda **[Node.js (LTS v18 veya üzeri)](https://nodejs.org/)** kurulu olmalıdır.
+* Kurulumu doğrulamak için PowerShell veya Terminal'de şu komutları çalıştırın:
+  ```powershell
+  node -v
+  npm -v
+  ```
+
+### Adım 2: Projeyi İndirin ve Bağımlılıkları Kurun
+```powershell
+git clone https://github.com/sahinbunyamin/solar-system-scrsaver-and-training-material.git
+cd solar-system-scrsaver-and-training-material
 npm install
-
-# 2. Start local development server (http://localhost:3000)
-npm run dev
-
-# 3. Type-check TypeScript
-npm run lint
-
-# 4. Build production offline-ready PWA bundle (outputs to dist/)
-npm run build
-
-# 5. Preview the production build locally
-npm run preview
 ```
+*(Eğer ZIP olarak indirdiyseniz klasörü çıkartın, klasörün içinde PowerShell açın ve doğrudan `npm install` çalıştırın.)*
+
+### Adım 3: Uygulamayı Başlatın
+
+#### Seçenek A — Hızlı Başlatma (Geliştirme / Günlük Kullanım)
+```powershell
+npm run dev
+```
+Komut çalıştıktan sonra tarayıcınızda şu adresi açın:
+👉 **`http://localhost:3000`**
+
+#### Seçenek B — Tam Çevrimdışı PWA Modu (Önerilen Kurulum)
+Öğrenci/öğretmen bilgisayarlarına bağımsız masaüstü uygulaması (PWA) olarak kurmak veya internetsiz kullanmak için önce üretim paketini derleyin, ardından önizleme sunucusunu başlatın:
+```powershell
+npm run build      # Çevrimdışı PWA destekli üretim paketini (dist/) oluşturur
+npm run preview    # Üretim sunucusunu başlatır (varsayılan: http://localhost:4173)
+```
+> **Önemli Not:** `dist/index.html` dosyasına doğrudan çift tıklayarak (`file:///`) açmaya çalışmayın; modern tarayıcılar güvenlik nedeniyle ES modüllerini ve çevrimdışı PWA servisini engeller (boş ekran çıkar). Daima `npm run preview` veya WAMP/Apache/Nginx gibi bir yerel HTTP sunucusu üzerinden açın.
 
 ---
 
-## 5. Offline PWA Usage & Testing Procedure
+## 6. Sık Karşılaşılan Sorunlar ve Çözümleri
 
-Helios is configured with `vite-plugin-pwa`. Once opened from a built production server (`npm run preview` or deployed over HTTPS/localhost), all procedural 3D textures, shaders, and astronomy data are cached locally via a Service Worker.
-
-* **Desktop (Chrome / Edge) & Android:** Click **Install App** in the bottom dock (or the install icon in the address bar) to run Helios in its own standalone window **100% offline**.
-* **iPad / iPhone (Safari):** Tap **Share → Add to Home Screen**.
-
-### Important Technical Notes for Offline Testing
-1. **Why Double-Clicking `dist/index.html` (`file:///`) Does Not Work:** Modern browsers block ES module imports (`type="module"`) and Service Workers over `file://` (`CORS policy` error). Always serve `dist/` via HTTP (`npm run preview`, Apache/WAMP, Nginx, or `npx http-server ./dist`).
-2. **Browser DevTools (`F12`) Verification:**
-   * In **Application → Service Workers**, verify the PWA service worker status is **`activated and is running`**.
-   * **Offline Toggle Gotcha:** Do **not** use the DevTools Network *"Offline"* toggle to test `localhost` — Chrome/Edge also blocks loopback `localhost` requests under that mode (`net::ERR_INTERNET_DISCONNECTED`). To test true offline mode, keep DevTools on **"No throttling"**, physically disable Wi-Fi/Ethernet, and reload with **`Ctrl + Shift + R`**.
-
----
-
-## 6. Troubleshooting
-
-| Issue | Cause | Solution |
+| Sorun / Hata | Nedeni | Kesin Çözümü |
 | :--- | :--- | :--- |
-| Blank screen when opening `dist/index.html` directly | `file://` protocol blocks ES modules & Service Workers. | Serve `dist/` over HTTP using `npm run preview` or a local web server. |
-| `net::ERR_INTERNET_DISCONNECTED` on `localhost` | Chrome/Edge DevTools "Offline" mode blocks loopback traffic. | Switch DevTools back to "No throttling" and disable physical Wi-Fi/Ethernet instead. |
-| Video export (`.webm`) not supported | Browser lacks `MediaRecorder` / WebGL stream support. | Use Google Chrome or Microsoft Edge desktop. |
-| High GPU usage on older laptops | Full-resolution WebGL 3D rendering at high refresh rate. | Lower Sun brightness or pause motion (`Space`) when idle. |
-
----
-
-## License
-
-Released under the [MIT License](./LICENSE).
+| `'npm' is not recognized` | Node.js kurulu değil veya kurulumdan sonra terminal yeniden başlatılmadı. | Node.js LTS kurun ve PowerShell/Terminal penceresini kapatıp yeniden açın. |
+| `dist/index.html` açılınca boş siyah ekran | Dosya `file:///` protokolüyle doğrudan açılmış. | `npm run preview` çalıştırıp `http://localhost:4173` adresinden açın. |
+| **Uygulamayı Kur** düğmesi görünmüyor | PWA kurulumu yalnızca `http://localhost` veya `https://` üzerinden ve `npm run build` + `preview` ile tam çalışır (veya uygulama zaten kuruludur). | `npm run build` sonrası `http://localhost:4173` üzerinden açın. |
+| `Port 3000 is already in use` | 3000 portu başka bir uygulama tarafından kullanılıyor. | `npx vite --port=3005` ile farklı bir porttan başlatın. |
+| `net::ERR_INTERNET_DISCONNECTED` (`localhost` üzerinde) | Chrome/Edge DevTools'taki "Çevrimdışı / Offline" modu `localhost` trafiğini de keser. | Gerçek çevrimdışı testi için DevTools'u normal ("Kısıtlama yok") bırakıp bilgisayarın Wi-Fi/Ethernet bağlantısını kapatın. |
